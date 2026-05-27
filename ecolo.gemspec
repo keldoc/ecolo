@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-$:.unshift File.expand_path('../lib', __FILE__)
+$LOAD_PATH.unshift File.expand_path('lib', __dir__)
 require 'ecolo/version'
 
 Gem::Specification.new do |gem|
@@ -16,7 +16,7 @@ Gem::Specification.new do |gem|
   gem.platform      = Gem::Platform::RUBY
   gem.require_paths = ['lib']
 
-  gem.add_development_dependency 'rspec', '~> 3.5'
   gem.add_development_dependency 'pry', '~> 0.14.1'
+  gem.add_development_dependency 'rspec', '~> 3.5'
   gem.required_ruby_version = '>= 3.4.9'
 end

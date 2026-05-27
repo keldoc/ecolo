@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-$:.unshift File.join(Dir.pwd, File.dirname(__FILE__))
+$LOAD_PATH.unshift File.join(Dir.pwd, File.dirname(__FILE__))
 
 require 'pry'
 require 'ecolo'
@@ -20,4 +20,3 @@ RSpec.configure do |config|
 
   config.order = :random
 end
-

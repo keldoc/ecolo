@@ -4,17 +4,20 @@ require 'forwardable'
 
 module Ecolo
   def self.included(base)
-    base.class == Module ? base.include(EnvWith) : base.extend(EnvWith)
+    base.instance_of?(Module) ? base.include(EnvWith) : base.extend(EnvWith)
     base.env_with
   end
 
   module EnvWith
-    ACCESSOR = [:env, :env=].freeze
-    DELEGATE = -> { ACCESSOR.each { |a| def_instance_delegator :@ecolo, a }; self }
+    ACCESSOR = %i[env env=].freeze
+    DELEGATE = lambda {
+      ACCESSOR.each { |a| def_instance_delegator :@ecolo, a }
+      self
+    }
 
     def self.extended(base)
       singleton_base = base.singleton_class.extend Forwardable
-      singleton_base.class_exec &DELEGATE
+      singleton_base.class_exec(&DELEGATE)
     end
 
     def self.included(base)
@@ -22,7 +25,7 @@ module Ecolo
       base.class_exec(&DELEGATE).send :module_function, *ACCESSOR, :env_with
     end
 
-    def env_with(options=self)
+    def env_with(options = self)
       @ecolo = Delegator.with options
     end
   end
